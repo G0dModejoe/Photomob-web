@@ -14,9 +14,24 @@
       --paper: #f3f1eb;
       --white: #fffef9;
       --red: #e7422e;
+      --red-dim: #c23520;
       --muted: #6d6b64;
       --line: rgba(17, 17, 15, .16);
       --header-h: 76px;
+      /* Motion */
+      --ease: cubic-bezier(.4, 0, .2, 1);
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+      /* Spacing scale */
+      --space-2xs: 4px;
+      --space-xs: 8px;
+      --space-sm: 12px;
+      --space-md: 20px;
+      --space-lg: 32px;
+      --space-xl: 52px;
+      --space-2xl: 90px;
+      /* Type */
+      --font-heading: "Manrope", Arial, sans-serif;
+      --font-body: "DM Sans", Arial, sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -25,7 +40,7 @@
       margin: 0;
       color: var(--ink);
       background: var(--paper);
-      font-family: "DM Sans", Arial, sans-serif;
+      font-family: var(--font-body);
       line-height: 1.5;
       overflow-x: hidden;
     }
@@ -47,7 +62,7 @@
     }
     .eyebrow::before { width: 26px; height: 2px; background: var(--red); content: ""; }
     h1, h2, h3, p { margin-top: 0; }
-    h1, h2, h3 { font-family: "Manrope", Arial, sans-serif; letter-spacing: 0; }
+    h1, h2, h3 { font-family: var(--font-heading); letter-spacing: 0; }
     h2 { max-width: 760px; margin-bottom: 42px; font-size: clamp(2rem, 4vw, 4.1rem); line-height: 1.03; }
     .section { padding: 112px 0; }
 
@@ -58,15 +73,21 @@
       width: 100%;
       height: var(--header-h);
       color: var(--white);
+      background: transparent;
       border-bottom: 1px solid rgba(255,255,255,.2);
-      transition: background .25s, height .25s, color .25s;
+      transition: background .3s var(--ease), height .3s var(--ease), color .3s var(--ease),
+        border-color .3s var(--ease), box-shadow .3s var(--ease);
     }
+    /* Scroll-detected blur: once the hero is scrolled past, the bar gets a
+       legible frosted surface so it reads over both dark and light sections. */
     .site-header.scrolled {
       height: 66px;
       color: var(--ink);
-      background: rgba(243,241,235,.94);
+      background: rgba(243,241,235,.86);
       border-color: var(--line);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 8px 30px rgba(17,17,15,.08);
     }
     .nav-wrap { display: flex; align-items: center; justify-content: space-between; height: 100%; }
     .brand { font: 800 1.15rem "Manrope", sans-serif; text-transform: uppercase; }
@@ -84,7 +105,13 @@
       transition: width .2s;
     }
     .desktop-nav a:hover::after { width: 100%; }
-    .nav-cta { padding: 10px 16px; color: var(--white); background: var(--red); }
+    .nav-cta {
+      padding: 10px 16px;
+      color: var(--white);
+      background: var(--red);
+      transition: background .25s var(--ease), transform .25s var(--ease-out), box-shadow .25s var(--ease);
+    }
+    .nav-cta:hover { background: var(--red-dim); box-shadow: 0 8px 20px rgba(231,66,46,.35); transform: translateY(-2px); }
     .menu-btn, .icon-btn {
       display: none;
       place-items: center;
@@ -124,6 +151,8 @@
     .hero h1 em { display: block; color: var(--red); font-style: normal; }
     .hero-sub { max-width: 550px; margin-bottom: 32px; color: #e2ded4; font-size: clamp(1rem, 1.5vw, 1.2rem); }
     .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    /* Shared CTA styling so primary/outline/dark buttons read as one family:
+       same lift + arrow-nudge micro-animation, brand-red focus/hover accent. */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -134,13 +163,21 @@
       font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform .2s, background .2s;
+      transition: transform .3s var(--ease-out), background .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
     }
-    .btn:hover { transform: translateY(-2px); }
+    .btn:hover { transform: translateY(-3px) scale(1.015); }
+    .btn:active { transform: translateY(-1px) scale(1); }
+    .btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+    .btn-arrow { display: inline-block; transition: transform .3s var(--ease-out); }
+    .btn:hover .btn-arrow { transform: translateX(4px); }
     .btn-primary { color: var(--white); background: var(--red); }
+    .btn-primary:hover { background: var(--red-dim); box-shadow: 0 10px 26px rgba(231,66,46,.35); }
     .btn-outline { color: inherit; background: rgba(0,0,0,.15); border-color: currentColor; }
+    .btn-outline:hover { background: rgba(0,0,0,.3); }
     .btn-dark { color: var(--white); background: var(--ink); }
-    .play-dot { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid currentColor; border-radius: 50%; }
+    .btn-dark:hover { background: #2a2924; box-shadow: 0 10px 26px rgba(17,17,15,.3); }
+    .play-dot { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid currentColor; border-radius: 50%; transition: transform .3s var(--ease-out); }
+    .btn:hover .play-dot { transform: scale(1.1); }
     .hero-index { position: absolute; right: 24px; bottom: 32px; color: rgba(255,255,255,.75); font-size: .74rem; writing-mode: vertical-rl; }
 
     .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: end; }
@@ -151,12 +188,61 @@
     .stat strong { display: block; font: 700 2rem "Manrope", sans-serif; }
     .stat span { color: var(--muted); font-size: .82rem; }
 
+    /* Client logo grid: monochrome wordmarks that brighten on hover/focus. */
+    .logo-grid { margin-top: var(--space-2xl); padding-top: var(--space-xl); border-top: 1px solid var(--line); }
+    .logo-grid-label { margin: 0 0 var(--space-md); color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .logo-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: var(--space-md);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .logo-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 8px;
+      color: var(--ink);
+      font: 700 1rem "Manrope", sans-serif;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      filter: grayscale(1);
+      opacity: .45;
+      transition: opacity .25s var(--ease), filter .25s var(--ease), transform .25s var(--ease);
+    }
+    .logo-item:hover, .logo-item:focus-visible {
+      opacity: 1;
+      filter: grayscale(0);
+      transform: translateY(-2px);
+    }
+    @media (max-width: 850px) { .logo-row { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 600px) { .logo-row { grid-template-columns: repeat(2, 1fr); gap: var(--space-sm); } }
+
     .work { color: var(--white); background: var(--ink); }
     .work .eyebrow { color: #aaa89f; }
     .work-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; }
-    .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 42px; }
-    .filter-btn { padding: 8px 14px; color: #aaa89f; background: transparent; border: 1px solid #3e3d38; cursor: pointer; }
-    .filter-btn.active, .filter-btn:hover { color: var(--white); background: var(--red); border-color: var(--red); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 42px; }
+    .filter-btn {
+      padding: 9px 18px;
+      color: #aaa89f;
+      background: transparent;
+      border: 1px solid #3e3d38;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease),
+        box-shadow .2s var(--ease), transform .2s var(--ease);
+    }
+    .filter-btn:hover { color: var(--white); border-color: #57554d; transform: translateY(-1px); }
+    .filter-btn.active {
+      color: var(--white);
+      background: var(--red);
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(231,66,46,.22);
+    }
     .projects { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
     .project { position: relative; grid-column: span 7; min-height: 480px; overflow: hidden; background: #292823; }
     .project:nth-child(2), .project:nth-child(3) { grid-column: span 5; }
@@ -165,6 +251,18 @@
     .project:nth-child(4) { min-height: 460px; }
     .project[hidden] { display: none; }
     .project img { position: absolute; height: 100%; object-fit: cover; transition: transform .55s; }
+    /* Muted preview clip layered above the still image; fades in on hover/focus. */
+    .project-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .45s var(--ease);
+    }
+    .project-video.visible { opacity: 1; }
     .project:nth-child(2) img { object-position: 70% center; transform: scale(1.18); }
     .project:nth-child(3) img { object-position: 48% center; transform: scale(1.13); }
     .project:nth-child(4) img { object-position: 82% center; transform: scale(1.08); }
@@ -186,10 +284,52 @@
 
     .process { background: #dedbd2; }
     .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(17,17,15,.18); }
-    .step { min-height: 280px; padding: 28px; background: #dedbd2; }
-    .step span { display: block; margin-bottom: 76px; color: var(--red); font-weight: 700; }
-    .step h3 { margin-bottom: 12px; font-size: 1.25rem; }
-    .step p { color: var(--muted); font-size: .9rem; }
+    /* Desktop: interactive card stack (all panels open, hover lifts the card).
+       Mobile: collapsible accordion, one panel open at a time — driven by JS below. */
+    .step {
+      position: relative;
+      min-height: 280px;
+      background: #dedbd2;
+      transition: background .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+    }
+    .step-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      padding: 28px;
+      color: inherit;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+    .step-no { display: block; margin-bottom: 76px; color: var(--red); font-weight: 700; }
+    .step-head h3 { margin-bottom: 0; font-size: 1.25rem; }
+    .step-icon {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      transition: transform .3s var(--ease), background .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+    }
+    .step.open .step-icon { color: var(--white); background: var(--red); border-color: var(--red); transform: rotate(45deg); }
+    .step-panel { overflow: hidden; max-height: 0; padding: 0 28px; transition: max-height .35s var(--ease), padding .35s var(--ease); }
+    .step.open .step-panel { padding: 0 28px 28px; }
+    .step-panel p { margin: 0; color: var(--muted); font-size: .9rem; }
+    @media (min-width: 851px) {
+      .step:hover, .step:focus-within { z-index: 1; background: #e8e5dc; transform: translateY(-6px); box-shadow: 0 18px 34px rgba(17,17,15,.14); }
+      .step-icon { display: none; }
+      .step-head { cursor: default; }
+    }
 
     .contact { color: var(--white); background: var(--red); }
     .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 90px; }
@@ -200,6 +340,21 @@
     .field { display: flex; flex-direction: column; gap: 7px; }
     .field.full { grid-column: 1 / -1; }
     .field label { font-size: .75rem; font-weight: 700; text-transform: uppercase; }
+    .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .currency-toggle { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; }
+    .currency-btn {
+      padding: 4px 11px;
+      color: #ffe7df;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      background: transparent;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background .2s var(--ease), color .2s var(--ease);
+    }
+    .currency-btn.active { color: var(--red); background: var(--white); }
     .field input, .field select, .field textarea {
       width: 100%;
       padding: 13px 0;
@@ -219,6 +374,15 @@
     .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
     .socials { display: flex; gap: 20px; }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
     .modal {
       position: fixed;
       z-index: 50;
@@ -227,11 +391,27 @@
       place-items: center;
       padding: 24px;
       color: var(--white);
-      background: rgba(6,6,5,.92);
+      background: rgba(0,0,0,.85);
+      opacity: 0;
+      transition: opacity .3s var(--ease);
     }
-    .modal.open { display: grid; }
+    .modal.open { display: grid; opacity: 1; }
     .modal-content { position: relative; width: min(980px, 100%); }
-    .close-modal { position: absolute; z-index: 2; top: -52px; right: 0; display: grid; }
+    .close-modal {
+      position: absolute;
+      z-index: 2;
+      top: -52px;
+      right: 0;
+      display: grid;
+      background: rgba(0,0,0,.4);
+      transition: background .2s var(--ease), transform .2s var(--ease), border-color .2s var(--ease);
+    }
+    .close-modal:hover, .close-modal:focus-visible {
+      color: var(--white);
+      background: var(--red);
+      border-color: var(--red);
+      transform: rotate(90deg);
+    }
     .reel {
       position: relative;
       display: grid;
@@ -241,8 +421,19 @@
       background: #161512;
     }
     .reel img { position: absolute; height: 100%; object-fit: cover; opacity: .48; }
+    .reel-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity .4s var(--ease);
+    }
+    .reel-video.ready { opacity: 1; }
     .reel-message { z-index: 1; max-width: 480px; padding: 30px; text-align: center; }
     .reel-message strong { display: block; margin-bottom: 8px; font: 700 clamp(1.5rem,4vw,3rem) "Manrope"; }
+    .reel-message span { color: #cfcbc0; font-size: .92rem; }
     .mobile-panel { display: none; }
 
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
@@ -271,7 +462,9 @@
       .intro, .contact-grid { grid-template-columns: 1fr; gap: 45px; }
       .projects { grid-template-columns: 1fr; }
       .project, .project:nth-child(2), .project:nth-child(3), .project:nth-child(4) { grid-column: auto; min-height: 420px; }
-      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: 1fr; }
+      .step { min-height: auto; }
+      .step-no { margin-bottom: 18px; }
     }
 
     @media (max-width: 600px) {
@@ -292,13 +485,13 @@
       .project, .project:nth-child(2), .project:nth-child(3), .project:nth-child(4) { min-height: 360px; }
       .services-grid { grid-template-columns: 1fr; }
       .service, .service:nth-child(odd), .service:nth-child(even) { padding: 24px 0; border-right: 0; }
-      .process-grid { grid-template-columns: 1fr; }
-      .step { min-height: 220px; }
-      .step span { margin-bottom: 44px; }
+      .step-head { padding: 20px; }
+      .step.open .step-panel { padding: 0 20px 20px; }
       .contact-form { grid-template-columns: 1fr; }
       .field.full { grid-column: auto; }
       .form-status { grid-column: auto; }
       .footer-inner { flex-direction: column; }
+      .close-modal { top: 10px; right: 10px; background: rgba(0,0,0,.55); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -339,7 +532,7 @@
           <h1>Stories in <em>motion.</em></h1>
           <p class="hero-sub">We create films with feeling, from bold campaign ideas to moments you never want to forget.</p>
           <div class="button-row">
-            <a class="btn btn-primary" href="#work">Explore our work <span aria-hidden="true">↘</span></a>
+            <a class="btn btn-primary" href="#work">Explore our work <span class="btn-arrow" aria-hidden="true">↘</span></a>
             <button class="btn btn-outline" id="reelBtn"><span class="play-dot" aria-hidden="true">▶</span> Play showreel</button>
           </div>
         </div>
@@ -363,6 +556,17 @@
             </div>
           </div>
         </div>
+        <div class="logo-grid reveal" aria-label="Brands we've worked with">
+          <p class="logo-grid-label">Trusted by</p>
+          <ul class="logo-row">
+            <li class="logo-item">Nova&nbsp;Studios</li>
+            <li class="logo-item">Onyx&nbsp;Media</li>
+            <li class="logo-item">Lumen</li>
+            <li class="logo-item">Kandl</li>
+            <li class="logo-item">Atlas&nbsp;Films</li>
+            <li class="logo-item">Meridian</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -374,27 +578,39 @@
             <h2>Made to be felt.</h2>
           </div>
           <div class="filters" role="group" aria-label="Filter projects">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="commercial">Commercial</button>
-            <button class="filter-btn" data-filter="music">Music</button>
-            <button class="filter-btn" data-filter="event">Events</button>
+            <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" data-filter="commercial" aria-pressed="false">Commercial</button>
+            <button class="filter-btn" data-filter="music" aria-pressed="false">Music</button>
+            <button class="filter-btn" data-filter="event" aria-pressed="false">Events</button>
           </div>
         </div>
         <div class="projects">
-          <article class="project reveal" data-category="commercial">
+          <article class="project reveal" data-category="commercial" tabindex="0">
             <img src="assets/photomob-hero.png" alt="Cinematographer filming a fashion campaign on a Lagos rooftop">
+            <video class="project-video" muted loop playsinline preload="none" aria-hidden="true">
+              <source src="assets/previews/made-of-lagos.mp4" type="video/mp4">
+            </video>
             <div class="project-info"><p class="project-meta">Commercial · Fashion</p><h3>Made of Lagos</h3></div>
           </article>
-          <article class="project reveal" data-category="music">
+          <article class="project reveal" data-category="music" tabindex="0">
             <img src="assets/photomob-hero.png" alt="Performer framed against the Lagos skyline">
+            <video class="project-video" muted loop playsinline preload="none" aria-hidden="true">
+              <source src="assets/previews/after-light.mp4" type="video/mp4">
+            </video>
             <div class="project-info"><p class="project-meta">Music film · Visualizer</p><h3>After Light</h3></div>
           </article>
-          <article class="project reveal" data-category="event">
+          <article class="project reveal" data-category="event" tabindex="0">
             <img src="assets/photomob-hero.png" alt="Behind the scenes camera production">
+            <video class="project-video" muted loop playsinline preload="none" aria-hidden="true">
+              <source src="assets/previews/the-night-shift.mp4" type="video/mp4">
+            </video>
             <div class="project-info"><p class="project-meta">Event · Documentary</p><h3>The Night Shift</h3></div>
           </article>
-          <article class="project reveal" data-category="commercial">
+          <article class="project reveal" data-category="commercial" tabindex="0">
             <img src="assets/photomob-hero.png" alt="Model in red during a commercial shoot">
+            <video class="project-video" muted loop playsinline preload="none" aria-hidden="true">
+              <source src="assets/previews/own-the-frame.mp4" type="video/mp4">
+            </video>
             <div class="project-info"><p class="project-meta">Campaign · Beauty</p><h3>Own the Frame</h3></div>
           </article>
         </div>
@@ -420,11 +636,43 @@
           <p class="eyebrow">Our process</p>
           <h2>Clear collaboration. No mystery.</h2>
         </div>
-        <div class="process-grid reveal">
-          <article class="step"><span>01</span><h3>Discover</h3><p>We listen, ask useful questions and define what the film needs to achieve.</p></article>
-          <article class="step"><span>02</span><h3>Develop</h3><p>We turn the brief into a focused concept, treatment, schedule and production plan.</p></article>
-          <article class="step"><span>03</span><h3>Produce</h3><p>Our crew handles every detail on set while keeping the process lean and calm.</p></article>
-          <article class="step"><span>04</span><h3>Deliver</h3><p>We edit, grade, mix and deliver every format your screens and channels need.</p></article>
+        <div class="process-grid reveal" id="processGrid">
+          <article class="step">
+            <button class="step-head" id="stepBtn1" aria-expanded="true" aria-controls="stepPanel1">
+              <span class="step-no">01</span><h3>Discover</h3>
+            </button>
+            <span class="step-icon" aria-hidden="true">+</span>
+            <div class="step-panel" id="stepPanel1" role="region" aria-labelledby="stepBtn1">
+              <p>We listen, ask useful questions and define what the film needs to achieve.</p>
+            </div>
+          </article>
+          <article class="step">
+            <button class="step-head" id="stepBtn2" aria-expanded="false" aria-controls="stepPanel2">
+              <span class="step-no">02</span><h3>Develop</h3>
+            </button>
+            <span class="step-icon" aria-hidden="true">+</span>
+            <div class="step-panel" id="stepPanel2" role="region" aria-labelledby="stepBtn2">
+              <p>We turn the brief into a focused concept, treatment, schedule and production plan.</p>
+            </div>
+          </article>
+          <article class="step">
+            <button class="step-head" id="stepBtn3" aria-expanded="false" aria-controls="stepPanel3">
+              <span class="step-no">03</span><h3>Produce</h3>
+            </button>
+            <span class="step-icon" aria-hidden="true">+</span>
+            <div class="step-panel" id="stepPanel3" role="region" aria-labelledby="stepBtn3">
+              <p>Our crew handles every detail on set while keeping the process lean and calm.</p>
+            </div>
+          </article>
+          <article class="step">
+            <button class="step-head" id="stepBtn4" aria-expanded="false" aria-controls="stepPanel4">
+              <span class="step-no">04</span><h3>Deliver</h3>
+            </button>
+            <span class="step-icon" aria-hidden="true">+</span>
+            <div class="step-panel" id="stepPanel4" role="region" aria-labelledby="stepBtn4">
+              <p>We edit, grade, mix and deliver every format your screens and channels need.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -444,9 +692,24 @@
           <div class="field"><label for="name">Name</label><input id="name" name="name" placeholder="Your name" required></div>
           <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@company.com" required></div>
           <div class="field"><label for="projectType">Project type</label><select id="projectType" name="projectType" required><option value="">Select one</option><option>Commercial film</option><option>Music video</option><option>Event coverage</option><option>Post-production</option><option>Something else</option></select></div>
-          <div class="field"><label for="budget">Budget range</label><select id="budget" name="budget"><option value="">Select range</option><option>₦500k – ₦1m</option><option>₦1m – ₦3m</option><option>₦3m – ₦8m</option><option>₦8m+</option></select></div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="budget">Budget range</label>
+              <div class="currency-toggle" role="group" aria-label="Currency">
+                <button type="button" class="currency-btn active" data-currency="NGN" aria-pressed="true">₦ NGN</button>
+                <button type="button" class="currency-btn" data-currency="USD" aria-pressed="false">$ USD</button>
+              </div>
+            </div>
+            <select id="budget" name="budget">
+              <option value="">Select range</option>
+              <option>₦500k – ₦1m</option>
+              <option>₦1m – ₦3m</option>
+              <option>₦3m – ₦8m</option>
+              <option>₦8m+</option>
+            </select>
+          </div>
           <div class="field full"><label for="message">Tell us about it</label><textarea id="message" name="message" rows="3" placeholder="A few details about your project, timeline and goals" required></textarea></div>
-          <div class="field full"><button class="btn btn-dark" type="submit">Send project brief <span aria-hidden="true">↗</span></button></div>
+          <div class="field full"><button class="btn btn-dark" type="submit">Send project brief <span class="btn-arrow" aria-hidden="true">↗</span></button></div>
           <p class="form-status" id="formStatus" role="status"></p>
         </form>
       </div>
@@ -462,12 +725,19 @@
 
   <div class="modal" id="reelModal" role="dialog" aria-modal="true" aria-labelledby="reelTitle">
     <div class="modal-content">
+      <h2 id="reelTitle" class="sr-only">Photomob showreel</h2>
       <button class="icon-btn close-modal" id="closeModal" aria-label="Close showreel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></svg>
       </button>
       <div class="reel">
-        <img src="assets/photomob-hero.png" alt="">
-        <div class="reel-message"><strong id="reelTitle">Showreel coming soon.</strong><span>Add your Vimeo or YouTube embed here when the final reel is ready.</span></div>
+        <!-- Swap the source below for the final cut; the fallback message hides itself once a frame loads. -->
+        <video class="reel-video" id="reelVideo" poster="assets/photomob-hero.png" preload="none" playsinline controls>
+          <source src="assets/photomob-showreel.mp4" type="video/mp4">
+        </video>
+        <div class="reel-message" id="reelFallback">
+          <strong>Showreel coming soon.</strong>
+          <span>Drop the final cut in as assets/photomob-showreel.mp4, or swap this player for a Vimeo/YouTube embed.</span>
+        </div>
       </div>
     </div>
   </div>
@@ -479,6 +749,8 @@
     const reelModal = document.getElementById("reelModal");
     const reelBtn = document.getElementById("reelBtn");
     const closeModal = document.getElementById("closeModal");
+    const reelVideo = document.getElementById("reelVideo");
+    const reelFallback = document.getElementById("reelFallback");
 
     function setMenu(open) {
       mobilePanel.classList.toggle("open", open);
@@ -490,11 +762,32 @@
     menuBtn.addEventListener("click", () => setMenu(!mobilePanel.classList.contains("open")));
     mobilePanel.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
 
+    // Reveal the video once it actually has a frame; otherwise leave the
+    // "coming soon" fallback visible (handles a missing/not-yet-uploaded source file).
+    let reelHasSource = true;
+    reelVideo.addEventListener("loadeddata", () => {
+      reelVideo.classList.add("ready");
+      reelFallback.hidden = true;
+    });
+    reelVideo.addEventListener("error", () => {
+      reelHasSource = false;
+      reelVideo.hidden = true;
+      reelFallback.hidden = false;
+    }, true);
+
     function setModal(open) {
       reelModal.classList.toggle("open", open);
       document.body.classList.toggle("modal-open", open);
-      if (open) closeModal.focus();
-      else reelBtn.focus();
+      if (open) {
+        closeModal.focus();
+        if (reelHasSource) {
+          reelVideo.currentTime = 0;
+          reelVideo.play().catch(() => { /* autoplay blocked; controls still let the user press play */ });
+        }
+      } else {
+        reelBtn.focus();
+        reelVideo.pause();
+      }
     }
     reelBtn.addEventListener("click", () => setModal(true));
     closeModal.addEventListener("click", () => setModal(false));
@@ -505,13 +798,36 @@
 
     document.querySelectorAll(".filter-btn").forEach(button => {
       button.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(item => item.classList.remove("active"));
+        document.querySelectorAll(".filter-btn").forEach(item => {
+          item.classList.remove("active");
+          item.setAttribute("aria-pressed", "false");
+        });
         button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
         const filter = button.dataset.filter;
         document.querySelectorAll(".project").forEach(project => {
           project.hidden = filter !== "all" && project.dataset.category !== filter;
         });
       });
+    });
+
+    // Portfolio card hover/focus previews: fade in a muted loop over the still
+    // image; silently no-ops if the preview file isn't there yet.
+    document.querySelectorAll(".project").forEach(project => {
+      const video = project.querySelector(".project-video");
+      if (!video) return;
+      const showPreview = () => {
+        video.play().then(() => video.classList.add("visible")).catch(() => {});
+      };
+      const hidePreview = () => {
+        video.classList.remove("visible");
+        video.pause();
+        video.currentTime = 0;
+      };
+      project.addEventListener("mouseenter", showPreview);
+      project.addEventListener("mouseleave", hidePreview);
+      project.addEventListener("focusin", showPreview);
+      project.addEventListener("focusout", hidePreview);
     });
 
     const observer = new IntersectionObserver(entries => {
@@ -524,6 +840,34 @@
     }, { threshold: .12 });
     document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
 
+    // Budget currency toggle: swaps the <select> options between NGN and USD ranges.
+    const budgetSelect = document.getElementById("budget");
+    const budgetRanges = {
+      NGN: ["₦500k – ₦1m", "₦1m – ₦3m", "₦3m – ₦8m", "₦8m+"],
+      USD: ["$1,000 – $3,000", "$3,000 – $7,000", "$7,000 – $15,000", "$15,000+"]
+    };
+    function renderBudgetOptions(currency) {
+      const previousIndex = budgetSelect.selectedIndex;
+      budgetSelect.innerHTML = '<option value="">Select range</option>';
+      budgetRanges[currency].forEach(label => {
+        const option = document.createElement("option");
+        option.textContent = label;
+        budgetSelect.appendChild(option);
+      });
+      budgetSelect.selectedIndex = Math.min(previousIndex, budgetSelect.options.length - 1);
+    }
+    document.querySelectorAll(".currency-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".currency-btn").forEach(item => {
+          item.classList.remove("active");
+          item.setAttribute("aria-pressed", "false");
+        });
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+        renderBudgetOptions(button.dataset.currency);
+      });
+    });
+
     document.getElementById("contactForm").addEventListener("submit", event => {
       event.preventDefault();
       const form = event.currentTarget;
@@ -531,6 +875,47 @@
       const name = new FormData(form).get("name").trim();
       status.textContent = `Thanks, ${name}. Your brief is ready to send. Connect this form to your email service to receive submissions.`;
       form.reset();
+    });
+
+    // Process section: all panels stay open as a desktop timeline/card stack;
+    // below 851px it behaves as a single-open accordion.
+    const isDesktopLayout = () => window.matchMedia("(min-width: 851px)").matches;
+    const steps = Array.from(document.querySelectorAll(".step"));
+
+    function setStepOpen(step, open) {
+      const panel = step.querySelector(".step-panel");
+      const button = step.querySelector(".step-head");
+      step.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+      panel.style.maxHeight = open ? panel.scrollHeight + "px" : "0px";
+    }
+
+    let lastLayoutWasDesktop = null;
+    function layoutSteps() {
+      const desktop = isDesktopLayout();
+      if (desktop === lastLayoutWasDesktop) {
+        // Same breakpoint: just re-measure already-open panels (text reflow on resize).
+        steps.forEach(step => { if (step.classList.contains("open")) setStepOpen(step, true); });
+        return;
+      }
+      lastLayoutWasDesktop = desktop;
+      steps.forEach((step, index) => setStepOpen(step, desktop ? true : index === 0));
+    }
+
+    steps.forEach(step => {
+      step.querySelector(".step-head").addEventListener("click", () => {
+        if (isDesktopLayout()) return; // desktop cards are always expanded
+        const willOpen = !step.classList.contains("open");
+        steps.forEach(other => setStepOpen(other, false));
+        setStepOpen(step, willOpen);
+      });
+    });
+
+    layoutSteps();
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(layoutSteps, 150);
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
